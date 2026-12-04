@@ -1,0 +1,116 @@
+{
+  "description": "Predictions use 64 readouts and ten sets of 128 paired anchors. Each target contributes equally. Gain arrays report percentage reductions in mean per-target RMSE with adjusted 95% lower and upper bounds.",
+  "orion_essential": {
+    "queries": 643,
+    "candidate_anchors": 1494,
+    "corum_groups": 427,
+    "shared_readouts_between_directions": 30,
+    "response_magnitude": {
+      "readouts_selected_in": "HCT116",
+      "median_cells": {"HCT116": 120, "HEK293T": 156},
+      "targets_differing_more_than_twofold": 122
+    },
+    "benchmarks": {
+      "description": "Table 3 and the adapted perturbation predictors. Each pair gives mean per-target RMSE and mean centred-cosine identification rank after source agreement scaling. Direct ridge is the denominator for comparing the four perturbation method families. Calibrated ridge is the global correction branch.",
+      "table_3": [
+        "correct_and_smooth",
+        "zo1",
+        "calibrated_ridge",
+        "response_only",
+        "fixed_string",
+        "fitted_string"
+      ],
+      "HCT116 → HEK293T": {
+        "correct_and_smooth": [0.05247349, 0.61195525],
+        "zo1": [0.05135016, 0.64312873],
+        "calibrated_ridge": [0.05138651, 0.64391143],
+        "response_only": [0.05087236, 0.65132798],
+        "fixed_string": [0.05067128, 0.65229866],
+        "fitted_string": [0.05068288, 0.65232313],
+        "direct_ridge": [0.05256191, 0.61062315],
+        "kipert": [0.05489256, 0.55098085],
+        "kipert_source": [0.05250440, 0.63125560],
+        "kipert_bures": [0.06022725, 0.70656677],
+        "relay": [0.05482288, 0.55094136],
+        "relay_source": [0.05281725, 0.62350499],
+        "perturbmap_local": [0.06242443, 0.55240113],
+        "perturbmap": [0.05309609, 0.59104470]
+      },
+      "HEK293T → HCT116": {
+        "correct_and_smooth": [0.06283835, 0.67049607],
+        "zo1": [0.06364236, 0.66373648],
+        "calibrated_ridge": [0.06225839, 0.69078550],
+        "response_only": [0.06180577, 0.69194416],
+        "fixed_string": [0.06137708, 0.69655068],
+        "fitted_string": [0.06142739, 0.69613668],
+        "direct_ridge": [0.06299087, 0.66778995],
+        "kipert": [0.06692837, 0.57329666],
+        "kipert_source": [0.06377156, 0.64332955],
+        "kipert_bures": [0.06957471, 0.71711894],
+        "relay": [0.06695168, 0.57222670],
+        "relay_source": [0.06390563, 0.64946004],
+        "perturbmap_local": [0.07730458, 0.55755609],
+        "perturbmap": [0.06391621, 0.63732165]
+      }
+    },
+    "fixed_string_gain_against_correct_and_smooth": {
+      "adjustment_family_size": 30,
+      "HCT116 → HEK293T": [3.4345002, 1.6692210, 5.3171827],
+      "HEK293T → HCT116": [2.3254340, 0.8148081, 3.2303428]
+    },
+    "source_agreement": {
+      "description": "Table 4 and the reverse direction. Exploratory quarters of the same 643 queries, scored against the full identification gallery with fixed STRING.",
+      "queries_per_quarter": 161,
+      "HCT116 → HEK293T": {
+        "highest": {"rmse": 0.06455646, "rank": 0.89560767},
+        "lowest": {"rmse": 0.03963857, "rank": 0.47761847}
+      },
+      "HEK293T → HCT116": {
+        "highest": {"rmse": 0.08048515, "rank": 0.85493605},
+        "lowest": {"rmse": 0.04649706, "rank": 0.50550686}
+      }
+    }
+  },
+  "orion_broader": {
+    "queries": 6718,
+    "candidates_per_pool": 1494,
+    "corum_groups": 6521,
+    "representative_anchor_gain": {
+      "description": "Change from essential to representative anchors with the response-only predictor on the same queries and readouts.",
+      "bootstrap_draws": 50000,
+      "adjustment_family_size": 8,
+      "HCT116 → HEK293T": [0.3270047, 0.1020123, 0.5537835],
+      "HEK293T → HCT116": [1.9436561, 1.6144234, 2.2562569]
+    },
+    "change_cosine": {
+      "description": "Table 6. Mean cosine between predicted and measured changes on separate cell halves, using representative anchors without source agreement scaling.",
+      "HCT116 → HEK293T": {
+        "shuffled": 0.00061051,
+        "constant": 0.01624678,
+        "response_only": 0.05275047,
+        "fixed_string": 0.05273978
+      },
+      "HEK293T → HCT116": {
+        "shuffled": 0.00803079,
+        "constant": 0.02843287,
+        "response_only": 0.19889019,
+        "fixed_string": 0.19886845
+      }
+    }
+  },
+  "telohaec": {
+    "queries": 668,
+    "corum_groups": 572
+  },
+  "stem_cells": {
+    "direction": "H1 → KOLF2.1J",
+    "queries": 498,
+    "candidate_anchors": 256,
+    "corum_groups": 296,
+    "shared_orion_queries": 153,
+    "forecasts": 4980,
+    "fraction_changed_by_string": 0.8457831325301205,
+    "fixed_string_gain_against_zero": [8.0101816, 4.4455983, 9.6333703],
+    "fixed_string_gain_against_99_permutations": [-0.0036131, -0.2359404, 0.0876071]
+  }
+}

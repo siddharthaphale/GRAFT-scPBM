@@ -1,0 +1,7 @@
+seed: 2026120104
+anchor_sets: 10
+additional_sets: 20
+primary_controls: 3
+expanded_controls: 99
+bootstrap_draws: 100000
+confidence: 0.95

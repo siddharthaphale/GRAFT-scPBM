@@ -1,0 +1,16 @@
+.venv/
+.env
+.DS_Store
+__pycache__/
+*.py[cod]
+/notebooks/**/.*/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+/data/raw/
+/data/prepared/
+/results/*
+!/results/published/
